@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Émulateur Minitel 1B</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="minitel-chassis">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-logo">MINITEL 1B</span>
+        <span class="brand-sub">ALCATEL • TÉLÉTEL VIDEOTEX</span>
+      </div>
+      <div class="controls">
+        <button id="btn-power" class="ctrl-btn active" title="Allumer / Éteindre">⏻ M/A</button>
+        <button id="btn-color" class="ctrl-btn" title="Basculer Monochrome / Couleur">◐ N&amp;B</button>
+        <button id="btn-sound" class="ctrl-btn active" title="Activer / Couper le son">🔊 Son</button>
+      </div>
+    </header>
+
+    <section class="crt-bezel">
+      <div class="crt-container">
+        <canvas id="minitel-screen" width="640" height="500"></canvas>
+        <div class="crt-scanlines"></div>
+        <div class="crt-glare"></div>
+      </div>
+      <div class="status-leds">
+        <span id="led-power" class="led on"></span><span>ALIM</span>
+        <span id="led-line" class="led"></span><span id="line-label">LOCAL</span>
+      </div>
+    </section>
+
+    <section class="ws-bar">
+      <input
+        id="ws-url"
+        type="text"
+        placeholder="Serveur WebSocket (ex: wss://mntl.joher.com:2018)"
+        value="wss://mntl.joher.com:2018"
+      />
+      <button id="btn-ws-connect" class="ctrl-btn">Connecter WS</button>
+      <button id="btn-local" class="ctrl-btn">Mode Local</button>
+    </section>
+
+    <section class="keyboard-deck">
+      <div class="fn-keys">
+        <button class="mkey" data-key="SOMMAIRE">SOMMAIRE</button>
+        <button class="mkey" data-key="ANNULATION">ANNULATION</button>
+        <button class="mkey" data-key="RETOUR">RETOUR</button>
+        <button class="mkey" data-key="REPETITION">RÉPÉTITION</button>
+        <button class="mkey" data-key="GUIDE">GUIDE</button>
+        <button class="mkey" data-key="CORRECTION">CORRECTION</button>
+        <button class="mkey" data-key="SUITE">SUITE</button>
+        <button class="mkey key-envoi" data-key="ENVOI">ENVOI</button>
+        <button class="mkey key-cfin" data-key="CXFIN">CX / FIN</button>
+      </div>
+      <p class="hint">
+        Tape directement au clavier PC • <strong>Entrée</strong> = ENVOI •
+        <strong>Retour arrière</strong> = CORRECTION • <strong>Échap</strong> = SOMMAIRE •
+        <strong>Tab</strong> = SUITE
+      </p>
+    </section>
+  </main>
+
+  <script src="videotex.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
