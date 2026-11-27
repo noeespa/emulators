@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Émulateur IBM System/360 — Panneau 276 Lampes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="s360-console">
+    <!-- BANDEAU BLEU IBM SYSTEM/360 -->
+    <header class="ibm-header">
+      <div class="ibm-brand">
+        <span class="ibm-logo">IBM</span>
+        <div class="ibm-titles">
+          <span class="model-name">SYSTEM / 360 — MODEL 50</span>
+          <span class="model-sub">32-BIT MAINFRAME • 64 KB CORE • 276 REAL-TIME BIT LAMPS</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="../" class="ibm-btn btn-nav" title="Retour au menu principal">🏠 Menu</a>
+        <button id="btn-sound" class="ibm-btn active" title="Bruit ventilateur / relais / 1052">🔊 Audio</button>
+        <button id="btn-lamptest" class="ibm-btn btn-amber" title="Allumer les 276 lampes simultanément">💡 LAMP TEST</button>
+      </div>
+    </header>
+
+    <!-- PANNEAU DES VOYANTS D'ÉTAT (24 LAMPES) -->
+    <section class="panel-section">
+      <div class="section-bar">
+        <span>SYSTEM STATUS &amp; CHANNEL INDICATORS (24 LAMPS)</span>
+        <span id="live-stats">CYCLES: 0 • IPS: 0 • PC: 000200</span>
+      </div>
+      <div id="status-lamps" class="status-grid"></div>
+    </section>
+
+    <!-- MATRICE PRINCIPALE DES 7 REGISTRES (7 × 36 = 252 LAMPES) -->
+    <section class="panel-section lamps-bay">
+      <div class="section-bar">
+        <span>MAINFRAME REGISTER MATRIX (7 × 36 BITS = 252 LAMPS • 32 DATA + 4 ODD PARITY)</span>
+        <div class="reg-picker">
+          <label for="gpr-select">GPR DISPLAY :</label>
+          <select id="gpr-select">
+            <option value="-1" selected>AUTO (Dernier écrit)</option>
+            <option value="0">R0</option><option value="1">R1</option><option value="2">R2</option><option value="3">R3</option>
+            <option value="4">R4</option><option value="5">R5</option><option value="6">R6</option><option value="7">R7</option>
+            <option value="8">R8</option><option value="9">R9</option><option value="10">R10</option><option value="11">R11</option>
+            <option value="12">R12</option><option value="13">R13</option><option value="14">R14</option><option value="15">R15</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="register-matrix" class="register-matrix"></div>
+    </section>
+
+    <!-- PUPITRE OPÉRATEUR : BOUTONS, VITESSE, MOLETTES HEXA & IPL -->
+    <section class="operator-desk">
+      <!-- COMMANDES PRINCIPALES -->
+      <div class="desk-card">
+        <h2>OPERATOR CONTROL PANEL</h2>
+        <div class="pushbutton-grid">
+          <button id="btn-start" class="push-btn pb-green">START</button>
+          <button id="btn-stop" class="push-btn pb-red">STOP</button>
+          <button id="btn-step" class="push-btn pb-amber">SINGLE<br/>STEP</button>
+          <button id="btn-reset" class="push-btn pb-grey">SYSTEM<br/>RESET</button>
+          <button id="btn-ipl" class="push-btn pb-blue">LOAD<br/>(IPL)</button>
+        </div>
+
+        <div class="speed-control">
+          <div class="speed-top">
+            <label for="clock-slider">CLOCK RATE (HORLOGE)</label>
+            <span id="clock-label">12 Hz</span>
+          </div>
+          <input id="clock-slider" type="range" min="1" max="100" value="35" />
+          <div class="speed-marks">
+            <span>1 Hz (Bit par bit)</span>
+            <span>60 Hz</span>
+            <span>2 kHz (Blinkenlights)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOLETTES ROTATIVES ADRESSE & DONNÉES -->
+      <div class="desk-card">
+        <h2>MANUAL STORAGE DIALS (CORE MEMORY)</h2>
+        <div class="dial-block">
+          <span class="dial-label">ADDRESS DIALS (24-BIT HEX)</span>
+          <div id="addr-dials" class="dials-row"></div>
+        </div>
+        <div class="dial-block">
+          <span class="dial-label">DATA DIALS (32-BIT WORD HEX)</span>
+          <div id="data-dials" class="dials-row"></div>
+        </div>
+        <div class="dial-actions">
+          <button id="btn-display" class="ibm-btn">DISPLAY CORE</button>
+          <button id="btn-store" class="ibm-btn btn-blue-solid">STORE CORE</button>
+          <button id="btn-set-ic" class="ibm-btn">SET IC → ADDR</button>
+        </div>
+      </div>
+
+      <!-- CARTES PERFORÉES / PROGRAMMES IPL -->
+      <div class="desk-card">
+        <h2>IPL CARD DECKS (VRAI CODE S/360)</h2>
+        <div class="deck-list">
+          <button class="deck-btn active" data-prog="blinkenlights">
+            <strong>01 • BLINKENLIGHTS &amp; ALU</strong>
+            <span>Chenillard 32 bits, XOR, décalages et balayage mémoire continu</span>
+          </button>
+          <button class="deck-btn" data-prog="fibonacci">
+            <strong>02 • FIBONACCI 32-BIT</strong>
+            <span>Calcule F(0)→F(39), stocke en mémoire $0400 et imprime sur 1052</span>
+          </button>
+          <button class="deck-btn" data-prog="primes">
+            <strong>03 • NOMBRES PREMIERS (DR)</strong>
+            <span>Division matérielle 64/32 bits pour trouver les premiers &lt; 200</span>
+          </button>
+          <button class="deck-btn" data-prog="factorial">
+            <strong>04 • FACTORIELLES 1! → 12! (MR)</strong>
+            <span>Multiplication matérielle 32×32→64 bits avec sortie console</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRES GÉNÉRAUX & CONSOLE MACHINE À ÉCRIRE IBM 1052 -->
+    <section class="bottom-grid">
+      <div class="desk-card">
+        <div class="section-bar compact">
+          <span>GENERAL PURPOSE REGISTERS (R0 – R15)</span>
+        </div>
+        <div id="gpr-grid" class="gpr-grid"></div>
+      </div>
+
+      <div class="desk-card">
+        <div class="section-bar compact">
+          <span>IBM 1052 CONSOLE TYPEWRITER &amp; TRACE</span>
+          <button id="btn-clear-log" class="mini-btn">Effacer papier</button>
+        </div>
+        <div id="console-paper" class="console-paper"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="s360-cpu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

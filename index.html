@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,6 +15,7 @@
       --minitel-accent: #52e078;
       --apple-accent: #3dff72;
       --enigma-accent: #ffbe3b;
+      --ibm-accent: #55b9ff;
     }
 
     * {
@@ -82,10 +83,10 @@
 
     .menu {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
       width: 100%;
-      max-width: 940px;
+      max-width: 1120px;
       z-index: 1;
     }
 
@@ -127,6 +128,13 @@
         0 0 18px rgba(255, 190, 59, 0.24);
     }
 
+    .machine-card.ibm360:hover {
+      border-color: var(--ibm-accent);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        0 0 18px rgba(85, 185, 255, 0.26);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -160,14 +168,19 @@
       box-shadow: 0 0 8px var(--enigma-accent);
     }
 
+    .machine-card.ibm360 .led {
+      background: var(--ibm-accent);
+      box-shadow: 0 0 8px var(--ibm-accent);
+    }
+
     .card-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       letter-spacing: 2px;
     }
 
     .card-specs {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: #d8c6a8;
       letter-spacing: 0.5px;
     }
@@ -193,6 +206,10 @@
 
     .machine-card.enigma .card-cta {
       color: var(--enigma-accent);
+    }
+
+    .machine-card.ibm360 .card-cta {
+      color: var(--ibm-accent);
     }
 
     footer {
@@ -270,16 +287,34 @@
         <span>[3] →</span>
       </div>
     </a>
+
+    <a href="ibm360/" id="open-ibm360" class="machine-card ibm360">
+      <div class="card-top">
+        <span class="year">1964 • USA</span>
+        <span class="led"></span>
+      </div>
+      <div class="card-title">IBM SYSTEM/360</div>
+      <div class="card-specs">MODEL 50 • 32-BIT • 276 BIT LAMPS</div>
+      <p class="card-desc">
+        Real-time mainframe CPU with 276 register &amp; odd-parity lamps, hex core
+        memory dials, 1052 console typewriter, and native S/360 IPL card decks.
+      </p>
+      <div class="card-cta">
+        <span>BOOT MAINFRAME</span>
+        <span>[4] →</span>
+      </div>
+    </a>
   </main>
 
   <footer>
-    Press <kbd>1</kbd> for Minitel 1B, <kbd>2</kbd> for Apple I, or <kbd>3</kbd> for Enigma M3
+    Press <kbd>1</kbd> Minitel 1B · <kbd>2</kbd> Apple I · <kbd>3</kbd> Enigma M3 · <kbd>4</kbd> IBM System/360
   </footer>
 
   <script>
     const minitelLink = document.getElementById("open-minitel");
     const apple1Link = document.getElementById("open-apple1");
     const enigmaLink = document.getElementById("open-enigma");
+    const ibm360Link = document.getElementById("open-ibm360");
 
     // Re-lock Apple I whenever the user returns to the main menu
     window.addEventListener("pageshow", () => {
@@ -301,6 +336,8 @@
         window.location.href = apple1Link.getAttribute("href");
       } else if (e.key === "3") {
         window.location.href = enigmaLink.getAttribute("href");
+      } else if (e.key === "4") {
+        window.location.href = ibm360Link.getAttribute("href");
       }
     });
   </script>
