@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enigma M3 — Encoder &amp; Decoder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="enigma-chassis">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-logo">ENIGMA M3</span>
+        <span class="brand-sub">WEHRMACHT 3-ROTOR CIPHER • ENCODER &amp; DECODER</span>
+      </div>
+      <div class="controls">
+        <a href="../" class="ctrl-btn nav-link" title="Back to Main Menu">🏠 Menu</a>
+        <button id="btn-sound" class="ctrl-btn active" title="Toggle mechanical sound">🔊 Sound</button>
+      </div>
+    </header>
+
+    <!-- STATION SWITCHER -->
+    <nav class="station-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="encoder" role="tab">📡 ENCODER (Transmitter)</button>
+      <button class="tab-btn" data-tab="decoder" role="tab">🔓 DECODER (Receiver)</button>
+    </nav>
+
+    <!-- ==================== ENCODER STATION ==================== -->
+    <section id="station-encoder" class="station active">
+      <div class="config-panel">
+        <div class="config-header">
+          <h2>Encoder Key Sheet</h2>
+          <div class="mini-actions">
+            <button id="enc-random-key" class="small-btn">🎲 Random Key</button>
+            <button id="enc-reset-pos" class="small-btn">↺ Reset Rotors</button>
+            <button id="enc-clear" class="small-btn btn-danger">✕ Clear Tape</button>
+          </div>
+        </div>
+
+        <div class="config-grid">
+          <div class="cfg-group">
+            <label>Reflector</label>
+            <select id="enc-reflector">
+              <option value="B" selected>UKW-B</option>
+              <option value="C">UKW-C</option>
+            </select>
+          </div>
+
+          <div class="cfg-group">
+            <label>Left Rotor (1)</label>
+            <div class="rotor-select-row">
+              <select id="enc-rotor-0">
+                <option value="I" selected>I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option>
+              </select>
+              <select id="enc-ring-0" title="Ring Setting"></select>
+              <select id="enc-init-0" title="Start Position"></select>
+            </div>
+            <span class="sub-labels"><span>Wheel</span><span>Ring</span><span>Start</span></span>
+          </div>
+
+          <div class="cfg-group">
+            <label>Middle Rotor (2)</label>
+            <div class="rotor-select-row">
+              <select id="enc-rotor-1">
+                <option value="I">I</option><option value="II" selected>II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option>
+              </select>
+              <select id="enc-ring-1" title="Ring Setting"></select>
+              <select id="enc-init-1" title="Start Position"></select>
+            </div>
+            <span class="sub-labels"><span>Wheel</span><span>Ring</span><span>Start</span></span>
+          </div>
+
+          <div class="cfg-group">
+            <label>Right Rotor (3)</label>
+            <div class="rotor-select-row">
+              <select id="enc-rotor-2">
+                <option value="I">I</option><option value="II">II</option><option value="III" selected>III</option><option value="IV">IV</option><option value="V">V</option>
+              </select>
+              <select id="enc-ring-2" title="Ring Setting"></select>
+              <select id="enc-init-2" title="Start Position"></select>
+            </div>
+            <span class="sub-labels"><span>Wheel</span><span>Ring</span><span>Start</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE ROTOR WINDOWS -->
+      <div class="rotor-bay">
+        <div class="rotor-slot" data-slot="0">
+          <span class="slot-title">LEFT</span>
+          <button class="step-btn" data-station="enc" data-slot="0" data-dir="1">▲</button>
+          <div class="rotor-window" id="enc-win-0">A</div>
+          <button class="step-btn" data-station="enc" data-slot="0" data-dir="-1">▼</button>
+        </div>
+        <div class="rotor-slot" data-slot="1">
+          <span class="slot-title">MIDDLE</span>
+          <button class="step-btn" data-station="enc" data-slot="1" data-dir="1">▲</button>
+          <div class="rotor-window" id="enc-win-1">A</div>
+          <button class="step-btn" data-station="enc" data-slot="1" data-dir="-1">▼</button>
+        </div>
+        <div class="rotor-slot" data-slot="2">
+          <span class="slot-title">RIGHT</span>
+          <button class="step-btn" data-station="enc" data-slot="2" data-dir="1">▲</button>
+          <div class="rotor-window" id="enc-win-2">A</div>
+          <button class="step-btn" data-station="enc" data-slot="2" data-dir="-1">▼</button>
+        </div>
+      </div>
+
+      <!-- LAMPBOARD -->
+      <div class="board-section">
+        <div class="board-label">LAMPBOARD</div>
+        <div id="enc-lampboard" class="qwertz-board lamps"></div>
+      </div>
+
+      <!-- KEYBOARD -->
+      <div class="board-section">
+        <div class="board-label">KEYBOARD (CLICK OR TYPE A–Z)</div>
+        <div id="enc-keyboard" class="qwertz-board keys"></div>
+      </div>
+
+      <!-- BATCH ENCODE & TAPES -->
+      <div class="tape-panel">
+        <div class="batch-row">
+          <input id="enc-batch-input" type="text" placeholder="Or type/paste plaintext here and click Encode..." />
+          <button id="enc-batch-btn" class="small-btn btn-accent">Encode Text</button>
+        </div>
+
+        <div class="tapes-grid">
+          <div class="tape-box">
+            <label>Plaintext Input</label>
+            <div id="enc-plain-tape" class="tape-output"></div>
+          </div>
+          <div class="tape-box">
+            <label>Encrypted Telegraph Output (5-letter groups)</label>
+            <div id="enc-cipher-tape" class="tape-output cipher"></div>
+          </div>
+        </div>
+
+        <div class="transfer-bar">
+          <button id="enc-copy-cipher" class="small-btn">📋 Copy Ciphertext</button>
+          <button id="enc-send-decoder" class="ctrl-btn btn-accent">Send Ciphertext to Decoder →</button>
+        </div>
+      </div>
+
+      <!-- PLUGBOARD -->
+      <div class="plugboard-panel">
+        <div class="config-header">
+          <h2>Steckerbrett — Plugboard (<span id="enc-plug-count">0</span>/10 pairs)</h2>
+          <button id="enc-plug-clear" class="small-btn">Unplug All</button>
+        </div>
+        <p class="plug-hint">Click two letters to connect a patch cable. Click a connected letter to unplug it.</p>
+        <div id="enc-plugboard" class="plug-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DECODER STATION ==================== -->
+    <section id="station-decoder" class="station">
+      <div class="config-panel">
+        <div class="config-header">
+          <h2>Decoder Key Sheet (Must Match Encoder Start Settings)</h2>
+          <div class="mini-actions">
+            <button id="dec-sync-key" class="small-btn btn-accent">⇄ Sync Key from Encoder</button>
+            <button id="dec-reset-pos" class="small-btn">↺ Reset Rotors</button>
+          </div>
+        </div>
+
+        <div class="config-grid">
+          <div class="cfg-group">
+            <label>Reflector</label>
+            <select id="dec-reflector">
+              <option value="B" selected>UKW-B</option>
+              <option value="C">UKW-C</option>
+            </select>
+          </div>
+
+          <div class="cfg-group">
+            <label>Left Rotor (1)</label>
+            <div class="rotor-select-row">
+              <select id="dec-rotor-0">
+                <option value="I" selected>I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option>
+              </select>
+              <select id="dec-ring-0" title="Ring Setting"></select>
+              <select id="dec-init-0" title="Start Position"></select>
+            </div>
+            <span class="sub-labels"><span>Wheel</span><span>Ring</span><span>Start</span></span>
+          </div>
+
+          <div class="cfg-group">
+            <label>Middle Rotor (2)</label>
+            <div class="rotor-select-row">
+              <select id="dec-rotor-1">
+                <option value="I">I</option><option value="II" selected>II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option>
+              </select>
+              <select id="dec-ring-1" title="Ring Setting"></select>
+              <select id="dec-init-1" title="Start Position"></select>
+            </div>
+            <span class="sub-labels"><span>Wheel</span><span>Ring</span><span>Start</span></span>
+          </div>
+
+          <div class="cfg-group">
+            <label>Right Rotor (3)</label>
+            <div class="rotor-select-row">
+              <select id="dec-rotor-2">
+                <option value="I">I</option><option value="II">II</option><option value="III" selected>III</option><option value="IV">IV</option><option value="V">V</option>
+              </select>
+              <select id="dec-ring-2" title="Ring Setting"></select>
+              <select id="dec-init-2" title="Start Position"></select>
+            </div>
+            <span class="sub-labels"><span>Wheel</span><span>Ring</span><span>Start</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DECODER ROTOR WINDOWS -->
+      <div class="rotor-bay compact">
+        <div class="rotor-slot">
+          <span class="slot-title">LEFT</span>
+          <div class="rotor-window" id="dec-win-0">A</div>
+        </div>
+        <div class="rotor-slot">
+          <span class="slot-title">MIDDLE</span>
+          <div class="rotor-window" id="dec-win-1">A</div>
+        </div>
+        <div class="rotor-slot">
+          <span class="slot-title">RIGHT</span>
+          <div class="rotor-window" id="dec-win-2">A</div>
+        </div>
+      </div>
+
+      <!-- SIGNAL PATH TRACE -->
+      <div class="trace-panel">
+        <div class="board-label">ELECTRICAL SIGNAL PATH (LAST DECODED CHARACTER)</div>
+        <div id="dec-signal-trace" class="trace-chain">
+          <span class="trace-placeholder">Decode or step a ciphertext character to inspect the rotor wiring path.</span>
+        </div>
+      </div>
+
+      <!-- CIPHERTEXT INPUT & DECODED OUTPUT -->
+      <div class="tape-panel">
+        <div class="decoder-io">
+          <div class="tape-box">
+            <label for="dec-cipher-input">Ciphertext Input (paste 5-letter groups or any A–Z text)</label>
+            <textarea id="dec-cipher-input" rows="3" spellcheck="false" placeholder="Example with default key (I-II-III, AAA, UKW-B): BDZGO"></textarea>
+          </div>
+
+          <div class="decoder-actions">
+            <button id="dec-run-all" class="ctrl-btn btn-accent">🔓 Decode Full Message</button>
+            <button id="dec-step-one" class="ctrl-btn">⏭ Step 1 Letter</button>
+            <button id="dec-clear" class="small-btn btn-danger">✕ Clear</button>
+          </div>
+
+          <div class="tape-box">
+            <label>Decoded Plaintext (<span id="dec-progress">0 / 0</span>)</label>
+            <div id="dec-plain-output" class="tape-output decoded"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DECODER PLUGBOARD -->
+      <div class="plugboard-panel">
+        <div class="config-header">
+          <h2>Decoder Steckerbrett (<span id="dec-plug-count">0</span>/10 pairs)</h2>
+          <button id="dec-plug-clear" class="small-btn">Unplug All</button>
+        </div>
+        <p class="plug-hint">Patch cables must match the encoder's plugboard to recover the original message.</p>
+        <div id="dec-plugboard" class="plug-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="enigma-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
