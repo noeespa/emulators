@@ -1,0 +1,258 @@
+:root {
+  --wood-light: #6e4528;
+  --wood-dark: #3f2414;
+  --phosphor: #33ff66;
+  --panel-bg: #1e1915;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, #201a16, #0d0b09);
+  color: #e9e2d6;
+  font-family: "Courier New", monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.apple1-chassis {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 4px,
+      rgba(0, 0, 0, 0.06) 8px
+    ),
+    linear-gradient(155deg, var(--wood-light), var(--wood-dark));
+  border-radius: 14px;
+  padding: 20px 24px 22px;
+  max-width: 760px;
+  width: 100%;
+  border: 2px solid #2b170c;
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.75),
+    inset 0 2px 3px rgba(255, 214, 170, 0.25),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  display: block;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  color: #f6e7cf;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.brand-sub {
+  font-size: 0.7rem;
+  letter-spacing: 1.2px;
+  color: #d6bfa0;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  background: #2b2623;
+  color: #f3ede2;
+  border: 1px solid #14110f;
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 0 #120f0d;
+}
+
+.ctrl-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ctrl-btn.active {
+  background: #1f6b3b;
+  border-color: #104222;
+}
+
+.btn-danger {
+  background: #8a2c24;
+}
+
+.nav-link {
+  background: #4e4237;
+}
+
+.crt-bezel {
+  background: linear-gradient(180deg, #272524, #141312);
+  border-radius: 12px;
+  padding: 16px 16px 10px;
+  border: 2px solid #0e0d0c;
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+.crt-container {
+  position: relative;
+  background: #030a04;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 4px solid #0d0e0d;
+  box-shadow: 0 0 24px rgba(51, 255, 102, 0.14);
+}
+
+#apple1-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #030a04;
+  image-rendering: pixelated;
+}
+
+.crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px
+  );
+}
+
+.crt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 28% 18%,
+    rgba(120, 255, 160, 0.08),
+    transparent 60%
+  );
+}
+
+.cpu-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: #9be8ad;
+  letter-spacing: 0.6px;
+  overflow-x: auto;
+}
+
+.led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #331414;
+  flex-shrink: 0;
+}
+
+.led.on {
+  background: #ff453a;
+  box-shadow: 0 0 8px #ff453a;
+}
+
+.deck {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.panel {
+  background: rgba(20, 15, 12, 0.78);
+  border: 1px solid rgba(255, 214, 170, 0.16);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.panel h2 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #e6c99e;
+  margin-bottom: 9px;
+}
+
+.tape-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.tape-btn {
+  background: #2f2924;
+  color: #f4eee4;
+  border: 1px solid #594b3e;
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tape-btn:hover {
+  background: #3e352d;
+  border-color: #9be8ad;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: #cbbba6;
+  line-height: 1.5;
+}
+
+.hint code {
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--phosphor);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.loader-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+#hex-input {
+  flex: 1;
+  background: #0c120d;
+  color: #8affaa;
+  border: 1px solid #354739;
+  border-radius: 5px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  resize: vertical;
+}
+
+.btn-load {
+  background: #24633a;
+  white-space: nowrap;
+}

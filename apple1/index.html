@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Émulateur Apple I (1976) — MOS 6502</title>
+  <script>
+    if (sessionStorage.getItem("allow_apple1") !== "1") {
+      window.location.replace("../");
+    } else {
+      sessionStorage.removeItem("allow_apple1");
+    }
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=../" />
+  </noscript>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="apple1-chassis">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-logo">APPLE COMPUTER 1</span>
+        <span class="brand-sub">MOS 6502 • 32 KB RAM • MONITOR $FF00</span>
+      </div>
+      <div class="controls">
+        <a href="../" class="ctrl-btn nav-link" title="Retour au menu principal">🏠 Menu</a>
+        <button id="btn-reset" class="ctrl-btn btn-danger" title="Reset matériel CPU ($FFFC)">↻ RESET</button>
+        <button id="btn-cls" class="ctrl-btn" title="Effacer l'écran CRT">CLR SCREEN</button>
+        <button id="btn-turbo" class="ctrl-btn" title="Basculer 60 car/s authentique / Turbo">⚡ 1976 (60c/s)</button>
+      </div>
+    </header>
+
+    <section class="crt-bezel">
+      <div class="crt-container">
+        <canvas id="apple1-screen" width="640" height="432"></canvas>
+        <div class="crt-scanlines"></div>
+        <div class="crt-glare"></div>
+      </div>
+
+      <div class="cpu-bar">
+        <span class="led on" id="led-run"></span>
+        <span id="cpu-regs">PC:FF00  A:00  X:00  Y:00  SP:FD  P:NV-BDIZC</span>
+      </div>
+    </section>
+
+    <section class="deck">
+      <div class="panel">
+        <h2>Cassettes démo (code machine 6502 natif en $0300)</h2>
+        <div class="tape-buttons">
+          <button class="tape-btn" data-tape="hello">📼 Hello Apple I</button>
+          <button class="tape-btn" data-tape="ascii">📼 Test ASCII 1976</button>
+          <button class="tape-btn" data-tape="counter">📼 Compteur Hexa</button>
+          <button class="tape-btn" data-tape="guess">📼 Devine le Nombre</button>
+        </div>
+        <p class="hint">
+          Commandes Moniteur : <code>FF00.FF1F</code> (lire mémoire) •
+          <code>0300: A9 C1 20 EF FF 00</code> (écrire octets) •
+          <code>0300R</code> (exécuter) • <code>Échap</code> (retour prompt <code>\</code>)
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>Chargeur Hexa / Moniteur Woz</h2>
+        <div class="loader-row">
+          <textarea
+            id="hex-input"
+            rows="3"
+            spellcheck="false"
+            placeholder="Colle un dump hex Apple I, ex :&#10;0300: A9 C8 20 EF FF A9 C9 20 EF FF 4C 00 FF&#10;0300R"
+          ></textarea>
+          <button id="btn-load-hex" class="ctrl-btn btn-load">Injecter au clavier</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="cpu6502.js"></script>
+  <script src="apple1.js"></script>
+</body>
+</html>
