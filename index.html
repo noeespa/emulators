@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retro Emulators — Main Menu</title>
+  <style>
+    :root {
+      --bg-top: #1d1916;
+      --bg-bottom: #0b0a09;
+      --card-bg: #231e1a;
+      --card-border: #4e443a;
+      --text-main: #f3ede2;
+      --text-muted: #b8ad9d;
+      --minitel-accent: #52e078;
+      --apple-accent: #3dff72;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, var(--bg-top), var(--bg-bottom));
+      color: var(--text-main);
+      font-family: "Courier New", monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      gap: 32px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT scanline texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.16) 3px
+      );
+    }
+
+    header {
+      text-align: center;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: #9be8ad;
+      border: 1px solid #35543d;
+      background: rgba(53, 84, 61, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      letter-spacing: 5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      width: 100%;
+      max-width: 620px;
+      z-index: 1;
+    }
+
+    .machine-card {
+      background: linear-gradient(165deg, #2b2520, var(--card-bg));
+      color: var(--text-main);
+      text-decoration: none;
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .machine-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--minitel-accent);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        0 0 18px rgba(82, 224, 120, 0.18);
+    }
+
+    .machine-card.apple:hover {
+      border-color: var(--apple-accent);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        0 0 18px rgba(61, 255, 114, 0.22);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .year {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .led {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #52e078;
+      box-shadow: 0 0 8px #52e078;
+    }
+
+    .machine-card.apple .led {
+      background: #ff453a;
+      box-shadow: 0 0 8px #ff453a;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .card-specs {
+      font-size: 0.76rem;
+      color: #d8c6a8;
+      letter-spacing: 0.5px;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .card-cta {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #9be8ad;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 12px;
+    }
+
+    footer {
+      font-size: 0.75rem;
+      color: #857b6e;
+      text-align: center;
+      z-index: 1;
+    }
+
+    kbd {
+      background: #2b2520;
+      border: 1px solid #594e43;
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: #e6dccd;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">BROWSER HARDWARE COLLECTION</div>
+    <h1>RETRO EMULATORS</h1>
+    <p class="subtitle">Select a machine to power on</p>
+  </header>
+
+  <main class="menu">
+    <a href="minitel/" id="open-minitel" class="machine-card minitel">
+      <div class="card-top">
+        <span class="year">1985 • FRANCE</span>
+        <span class="led"></span>
+      </div>
+      <div class="card-title">MINITEL 1B</div>
+      <div class="card-specs">ALCATEL • VIDEOTEX 40×25 • TÉLÉTEL</div>
+      <p class="card-desc">
+        Full Videotex terminal with mosaic graphics, modem audio, WebSocket gateway,
+        live weather, Wikipedia, crypto rates, and 3615 Père Noël.
+      </p>
+      <div class="card-cta">
+        <span>BOOT TERMINAL</span>
+        <span>[1] →</span>
+      </div>
+    </a>
+
+    <a href="apple1/" id="open-apple1" class="machine-card apple">
+      <div class="card-top">
+        <span class="year">1976 • USA</span>
+        <span class="led"></span>
+      </div>
+      <div class="card-title">APPLE COMPUTER 1</div>
+      <div class="card-specs">MOS 6502 • 32 KB RAM • MONITOR $FF00</div>
+      <p class="card-desc">
+        Cycle-stepped 6502 CPU, PIA 6820, 40×24 green phosphor CRT, Woz-compatible
+        Monitor ROM, hex loader, and native 6502 demo tapes.
+      </p>
+      <div class="card-cta">
+        <span>BOOT SYSTEM</span>
+        <span>[2] →</span>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    Press <kbd>1</kbd> for Minitel 1B or <kbd>2</kbd> for Apple I
+  </footer>
+
+  <script>
+    const minitelLink = document.getElementById("open-minitel");
+    const apple1Link = document.getElementById("open-apple1");
+
+    // Re-lock Apple I whenever the user returns to the main menu
+    window.addEventListener("pageshow", () => {
+      sessionStorage.removeItem("allow_apple1");
+    });
+
+    function unlockApple1() {
+      sessionStorage.setItem("allow_apple1", "1");
+    }
+
+    apple1Link.addEventListener("click", unlockApple1);
+
+    // Keyboard quick-launch shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "1") {
+        window.location.href = minitelLink.getAttribute("href");
+      } else if (e.key === "2") {
+        unlockApple1();
+        window.location.href = apple1Link.getAttribute("href");
+      }
+    });
+  </script>
+</body>
+</html>
