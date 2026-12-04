@@ -16,6 +16,7 @@
       --apple-accent: #3dff72;
       --enigma-accent: #ffbe3b;
       --ibm-accent: #55b9ff;
+      --win1-accent: #55ffff;
     }
 
     * {
@@ -83,10 +84,10 @@
 
     .menu {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 20px;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1060px;
       z-index: 1;
     }
 
@@ -135,6 +136,13 @@
         0 0 18px rgba(85, 185, 255, 0.26);
     }
 
+    .machine-card.win1:hover {
+      border-color: var(--win1-accent);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        0 0 18px rgba(85, 255, 255, 0.26);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -171,6 +179,11 @@
     .machine-card.ibm360 .led {
       background: var(--ibm-accent);
       box-shadow: 0 0 8px var(--ibm-accent);
+    }
+
+    .machine-card.win1 .led {
+      background: var(--win1-accent);
+      box-shadow: 0 0 8px var(--win1-accent);
     }
 
     .card-title {
@@ -212,11 +225,16 @@
       color: var(--ibm-accent);
     }
 
+    .machine-card.win1 .card-cta {
+      color: var(--win1-accent);
+    }
+
     footer {
       font-size: 0.75rem;
       color: #857b6e;
       text-align: center;
       z-index: 1;
+      line-height: 1.8;
     }
 
     kbd {
@@ -304,10 +322,28 @@
         <span>[4] →</span>
       </div>
     </a>
+
+    <a href="win1/" id="open-win1" class="machine-card win1">
+      <div class="card-top">
+        <span class="year">1985 • USA</span>
+        <span class="led"></span>
+      </div>
+      <div class="card-title">WINDOWS 1.01</div>
+      <div class="card-specs">IBM PC/AT • MS-DOS 3.10 • EGA TILING GUI</div>
+      <p class="card-desc">
+        Non-overlapping tiling desktop with MS-DOS Executive, Clock, Calculator,
+        Notepad, 1-bit Paint, Reversi AI, Control Panel, and COMMAND.COM prompt.
+      </p>
+      <div class="card-cta">
+        <span>BOOT WINDOWS</span>
+        <span>[5] →</span>
+      </div>
+    </a>
   </main>
 
   <footer>
-    Press <kbd>1</kbd> Minitel 1B · <kbd>2</kbd> Apple I · <kbd>3</kbd> Enigma M3 · <kbd>4</kbd> IBM System/360
+    Press <kbd>1</kbd> Minitel 1B · <kbd>2</kbd> Apple I · <kbd>3</kbd> Enigma M3 ·
+    <kbd>4</kbd> IBM System/360 · <kbd>5</kbd> Windows 1.01
   </footer>
 
   <script>
@@ -315,6 +351,7 @@
     const apple1Link = document.getElementById("open-apple1");
     const enigmaLink = document.getElementById("open-enigma");
     const ibm360Link = document.getElementById("open-ibm360");
+    const win1Link = document.getElementById("open-win1");
 
     // Re-lock Apple I whenever the user returns to the main menu
     window.addEventListener("pageshow", () => {
@@ -338,6 +375,8 @@
         window.location.href = enigmaLink.getAttribute("href");
       } else if (e.key === "4") {
         window.location.href = ibm360Link.getAttribute("href");
+      } else if (e.key === "5") {
+        window.location.href = win1Link.getAttribute("href");
       }
     });
   </script>
