@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Émulateur Microsoft Windows 1.01 (1985)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="pc-chassis">
+    <!-- BARRE SUPÉRIEURE DU MONITEUR IBM 5154 EGA -->
+    <header class="monitor-bar">
+      <div class="brand">
+        <span class="brand-logo">MICROSOFT WINDOWS 1.01</span>
+        <span class="brand-sub">IBM PC/AT • MS-DOS 3.10 • EGA 640×350 • TILING WINDOW MANAGER</span>
+      </div>
+      <div class="controls">
+        <a href="../" class="ctrl-btn nav-link" title="Retour au menu principal">🏠 Menu</a>
+        <button id="btn-reboot" class="ctrl-btn btn-warn" title="Redémarrer MS-DOS / Windows">↻ Reboot</button>
+        <button id="btn-crt" class="ctrl-btn active" title="Activer / couper les scanlines CRT">📺 CRT</button>
+        <button id="btn-sound" class="ctrl-btn active" title="Activer / couper le PC Speaker">🔊 Speaker</button>
+      </div>
+    </header>
+
+    <!-- ÉCRAN EGA -->
+    <section class="crt-bezel">
+      <div id="ega-screen" class="ega-screen crt-on theme-ega">
+        <!-- SÉQUENCE DE DÉMARRAGE MS-DOS -> SPLASH WINDOWS 1.01 -->
+        <div id="boot-overlay" class="boot-overlay">
+          <pre id="boot-dos" class="boot-dos"></pre>
+          <div id="boot-splash" class="boot-splash hidden">
+            <div class="splash-box">
+              <div class="splash-logo-grid">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="splash-title">Microsoft</div>
+              <div class="splash-win">Windows</div>
+              <div class="splash-ver">Operating Environment • Version 1.01</div>
+              <div class="splash-copy">Copyright © 1985 Microsoft Corp.</div>
+            </div>
+          </div>
+          <div class="boot-skip">Cliquer ou appuyer sur une touche pour passer</div>
+        </div>
+
+        <!-- BUREAU WINDOWS 1.01 (ZONE MOSAÏQUE + BARRE D'ICÔNES) -->
+        <div id="win-desktop" class="win-desktop hidden">
+          <div id="tile-workspace" class="tile-workspace"></div>
+          <div id="icon-bar" class="icon-bar" aria-label="Zone des icônes réduites"></div>
+        </div>
+
+        <!-- BOÎTE DE DIALOGUE MODALE WINDOWS 1.0 -->
+        <div id="modal-backdrop" class="modal-backdrop hidden">
+          <div class="win-dialog">
+            <div class="win-dialog-title" id="modal-title">About Windows</div>
+            <div class="win-dialog-body" id="modal-body"></div>
+            <div class="win-dialog-actions">
+              <button id="modal-ok" class="w1-btn primary">OK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="crt-scanlines"></div>
+      </div>
+
+      <div class="monitor-footer">
+        <div class="led-group">
+          <span class="led on"></span><span>POWER</span>
+          <span id="led-hdd" class="led"></span><span>DRIVE C:</span>
+        </div>
+        <div class="status-hint">
+          Windows 1.0 utilise un affichage <strong>en mosaïque</strong> (pas de superposition) •
+          <strong>▼</strong> = Réduire en icône • <strong>▲</strong> = Zoom plein écran
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="vfs.js"></script>
+  <script src="win1.js"></script>
+</body>
+</html>
